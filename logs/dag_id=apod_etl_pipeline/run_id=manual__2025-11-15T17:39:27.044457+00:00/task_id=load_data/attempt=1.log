@@ -1,0 +1,19 @@
+[2025-11-15T17:39:37.614+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: apod_etl_pipeline.load_data manual__2025-11-15T17:39:27.044457+00:00 [queued]>
+[2025-11-15T17:39:37.624+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: apod_etl_pipeline.load_data manual__2025-11-15T17:39:27.044457+00:00 [queued]>
+[2025-11-15T17:39:37.625+0000] {taskinstance.py:2171} INFO - Starting attempt 1 of 2
+[2025-11-15T17:39:37.638+0000] {taskinstance.py:2192} INFO - Executing <Task(PythonOperator): load_data> on 2025-11-15 17:39:27.044457+00:00
+[2025-11-15T17:39:37.643+0000] {standard_task_runner.py:60} INFO - Started process 306 to run task
+[2025-11-15T17:39:37.646+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'apod_etl_pipeline', 'load_data', 'manual__2025-11-15T17:39:27.044457+00:00', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/apod_etl_pipeline.py', '--cfg-path', '/tmp/tmpx4j5rusv']
+[2025-11-15T17:39:37.648+0000] {standard_task_runner.py:88} INFO - Job 8: Subtask load_data
+[2025-11-15T17:39:37.866+0000] {task_command.py:423} INFO - Running <TaskInstance: apod_etl_pipeline.load_data manual__2025-11-15T17:39:27.044457+00:00 [running]> on host dd01a7af2a26
+[2025-11-15T17:39:37.951+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='apod_etl_pipeline' AIRFLOW_CTX_TASK_ID='load_data' AIRFLOW_CTX_EXECUTION_DATE='2025-11-15T17:39:27.044457+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-15T17:39:27.044457+00:00'
+[2025-11-15T17:39:37.976+0000] {etl_operations.py:92} INFO - Connecting to PostgreSQL database
+[2025-11-15T17:39:37.983+0000] {etl_operations.py:121} INFO - Table 'apod_data' created or already exists
+[2025-11-15T17:39:37.986+0000] {etl_operations.py:143} INFO - Successfully loaded data to PostgreSQL
+[2025-11-15T17:39:37.987+0000] {etl_operations.py:159} INFO - Saving data to CSV: /opt/airflow/data/apod_data.csv
+[2025-11-15T17:39:37.997+0000] {etl_operations.py:170} INFO - Data for this date already exists in CSV, updating...
+[2025-11-15T17:39:38.004+0000] {etl_operations.py:174} INFO - Updated existing data in CSV
+[2025-11-15T17:39:38.005+0000] {python.py:201} INFO - Done. Returned value was: Data loaded successfully
+[2025-11-15T17:39:38.032+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=apod_etl_pipeline, task_id=load_data, execution_date=20251115T173927, start_date=20251115T173937, end_date=20251115T173938
+[2025-11-15T17:39:38.059+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-11-15T17:39:38.203+0000] {taskinstance.py:3281} INFO - 1 downstream tasks scheduled from follow-on schedule check

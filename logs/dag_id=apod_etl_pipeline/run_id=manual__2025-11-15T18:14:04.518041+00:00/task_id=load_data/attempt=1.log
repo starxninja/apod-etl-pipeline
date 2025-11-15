@@ -1,0 +1,22 @@
+[2025-11-15T18:14:11.044+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: apod_etl_pipeline.load_data manual__2025-11-15T18:14:04.518041+00:00 [queued]>
+[2025-11-15T18:14:11.056+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: apod_etl_pipeline.load_data manual__2025-11-15T18:14:04.518041+00:00 [queued]>
+[2025-11-15T18:14:11.057+0000] {taskinstance.py:2171} INFO - Starting attempt 1 of 2
+[2025-11-15T18:14:11.071+0000] {taskinstance.py:2192} INFO - Executing <Task(PythonOperator): load_data> on 2025-11-15 18:14:04.518041+00:00
+[2025-11-15T18:14:11.078+0000] {standard_task_runner.py:60} INFO - Started process 378 to run task
+[2025-11-15T18:14:11.081+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'apod_etl_pipeline', 'load_data', 'manual__2025-11-15T18:14:04.518041+00:00', '--job-id', '103', '--raw', '--subdir', 'DAGS_FOLDER/apod_etl_pipeline.py', '--cfg-path', '/tmp/tmpas_c5c3b']
+[2025-11-15T18:14:11.083+0000] {standard_task_runner.py:88} INFO - Job 103: Subtask load_data
+[2025-11-15T18:14:11.140+0000] {task_command.py:423} INFO - Running <TaskInstance: apod_etl_pipeline.load_data manual__2025-11-15T18:14:04.518041+00:00 [running]> on host dd01a7af2a26
+[2025-11-15T18:14:11.360+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='apod_etl_pipeline' AIRFLOW_CTX_TASK_ID='load_data' AIRFLOW_CTX_EXECUTION_DATE='2025-11-15T18:14:04.518041+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-15T18:14:04.518041+00:00'
+[2025-11-15T18:14:11.394+0000] {apod_etl_pipeline.py:88} INFO - DataFrame shape before loading: (1, 8)
+[2025-11-15T18:14:11.395+0000] {apod_etl_pipeline.py:89} INFO - DataFrame columns: ['date', 'title', 'url', 'explanation', 'media_type', 'hdurl', 'copyright', 'extracted_at']
+[2025-11-15T18:14:11.396+0000] {apod_etl_pipeline.py:90} INFO - DataFrame first row: {'date': '2025-11-15', 'title': 'Andromeda and Friends', 'url': 'https://apod.nasa.gov/apod/image/2511/M31AB_1024.jpg', 'explanation': "This magnificent extragalactic skyscape looks toward the Andromeda Galaxy, the closest large spiral galaxy to the Milky Way. It also accomplishes a Messier catalog trifecta by including Andromeda, cataloged as Messier 31 (M31), along with Messier 32 (M32), and Messier 110 (M110) in the same telescopic field of view.  In this frame, M32 is just left of the Andromeda Galaxy's bright core with M110 below and to the right. M32 and M110 are both elliptical galaxies themselves and satellites of the larger spiral Andromeda. By combining 60 hours of broadband and narrowband image data, the deep telescopic view also reveals tantalizing details of dust lanes, young star clusters, and star-forming regions along Andromeda's spiral arms, and faint, foreground clouds of glowing hydrogen gas. For now, Andromeda and friends are some 2.5 million light-years from our own large spiral Milky Way.", 'media_type': 'image', 'hdurl': 'https://apod.nasa.gov/apod/image/2511/M31AB.jpg', 'copyright': 'Piotr Czerski', 'extracted_at': '2025-11-15T18:14:09.900068'}
+[2025-11-15T18:14:11.396+0000] {etl_operations.py:92} INFO - Connecting to PostgreSQL database
+[2025-11-15T18:14:11.405+0000] {etl_operations.py:121} INFO - Table 'apod_data' created or already exists
+[2025-11-15T18:14:11.410+0000] {etl_operations.py:143} INFO - Successfully loaded data to PostgreSQL
+[2025-11-15T18:14:11.411+0000] {etl_operations.py:159} INFO - Saving data to CSV: /opt/airflow/data/apod_data.csv
+[2025-11-15T18:14:11.428+0000] {logging_mixin.py:188} WARNING - /opt/airflow/scripts/etl_operations.py:174 FutureWarning: elementwise comparison failed; returning scalar instead, but in the future will perform elementwise comparison
+[2025-11-15T18:14:11.432+0000] {etl_operations.py:183} INFO - Appended new data to existing CSV. Added 1 row(s)
+[2025-11-15T18:14:11.433+0000] {python.py:201} INFO - Done. Returned value was: Data loaded successfully
+[2025-11-15T18:14:11.466+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=apod_etl_pipeline, task_id=load_data, execution_date=20251115T181404, start_date=20251115T181411, end_date=20251115T181411
+[2025-11-15T18:14:11.495+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-11-15T18:14:11.534+0000] {taskinstance.py:3281} INFO - 1 downstream tasks scheduled from follow-on schedule check

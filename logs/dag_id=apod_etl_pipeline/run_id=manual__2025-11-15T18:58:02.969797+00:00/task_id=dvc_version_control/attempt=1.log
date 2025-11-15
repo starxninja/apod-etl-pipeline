@@ -1,0 +1,17 @@
+[2025-11-15T18:58:09.955+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: apod_etl_pipeline.dvc_version_control manual__2025-11-15T18:58:02.969797+00:00 [queued]>
+[2025-11-15T18:58:09.966+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: apod_etl_pipeline.dvc_version_control manual__2025-11-15T18:58:02.969797+00:00 [queued]>
+[2025-11-15T18:58:09.967+0000] {taskinstance.py:2171} INFO - Starting attempt 1 of 2
+[2025-11-15T18:58:09.982+0000] {taskinstance.py:2192} INFO - Executing <Task(PythonOperator): dvc_version_control> on 2025-11-15 18:58:02.969797+00:00
+[2025-11-15T18:58:09.988+0000] {standard_task_runner.py:60} INFO - Started process 430 to run task
+[2025-11-15T18:58:09.992+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'apod_etl_pipeline', 'dvc_version_control', 'manual__2025-11-15T18:58:02.969797+00:00', '--job-id', '209', '--raw', '--subdir', 'DAGS_FOLDER/apod_etl_pipeline.py', '--cfg-path', '/tmp/tmp741v53os']
+[2025-11-15T18:58:09.995+0000] {standard_task_runner.py:88} INFO - Job 209: Subtask dvc_version_control
+[2025-11-15T18:58:10.054+0000] {task_command.py:423} INFO - Running <TaskInstance: apod_etl_pipeline.dvc_version_control manual__2025-11-15T18:58:02.969797+00:00 [running]> on host 2c94a8f7879a
+[2025-11-15T18:58:10.302+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='apod_etl_pipeline' AIRFLOW_CTX_TASK_ID='dvc_version_control' AIRFLOW_CTX_EXECUTION_DATE='2025-11-15T18:58:02.969797+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-15T18:58:02.969797+00:00'
+[2025-11-15T18:58:10.944+0000] {apod_etl_pipeline.py:277} INFO - Using DVC cache: /tmp/dvc_cache, tmp: /tmp/dvc_tmp (via env), .dvc/tmp: /opt/airflow/.dvc/tmp
+[2025-11-15T18:58:10.945+0000] {apod_etl_pipeline.py:280} INFO - Adding /opt/airflow/data/apod_data.csv to DVC...
+[2025-11-15T18:58:10.947+0000] {apod_etl_pipeline.py:291} INFO - File already tracked by DVC, updating...
+[2025-11-15T18:58:13.750+0000] {apod_etl_pipeline.py:318} INFO - Successfully added/updated file in DVC
+[2025-11-15T18:58:13.751+0000] {python.py:201} INFO - Done. Returned value was: DVC add completed
+[2025-11-15T18:58:13.790+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=apod_etl_pipeline, task_id=dvc_version_control, execution_date=20251115T185802, start_date=20251115T185809, end_date=20251115T185813
+[2025-11-15T18:58:13.860+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-11-15T18:58:13.897+0000] {taskinstance.py:3281} INFO - 1 downstream tasks scheduled from follow-on schedule check

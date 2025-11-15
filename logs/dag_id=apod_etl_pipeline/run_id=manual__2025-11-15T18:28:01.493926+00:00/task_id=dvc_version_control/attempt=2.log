@@ -1,0 +1,31 @@
+[2025-11-15T18:33:15.734+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: apod_etl_pipeline.dvc_version_control manual__2025-11-15T18:28:01.493926+00:00 [queued]>
+[2025-11-15T18:33:15.744+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: apod_etl_pipeline.dvc_version_control manual__2025-11-15T18:28:01.493926+00:00 [queued]>
+[2025-11-15T18:33:15.745+0000] {taskinstance.py:2171} INFO - Starting attempt 2 of 2
+[2025-11-15T18:33:15.760+0000] {taskinstance.py:2192} INFO - Executing <Task(PythonOperator): dvc_version_control> on 2025-11-15 18:28:01.493926+00:00
+[2025-11-15T18:33:15.765+0000] {standard_task_runner.py:60} INFO - Started process 339 to run task
+[2025-11-15T18:33:15.768+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'apod_etl_pipeline', 'dvc_version_control', 'manual__2025-11-15T18:28:01.493926+00:00', '--job-id', '156', '--raw', '--subdir', 'DAGS_FOLDER/apod_etl_pipeline.py', '--cfg-path', '/tmp/tmpbb41fm9p']
+[2025-11-15T18:33:15.772+0000] {standard_task_runner.py:88} INFO - Job 156: Subtask dvc_version_control
+[2025-11-15T18:33:16.015+0000] {task_command.py:423} INFO - Running <TaskInstance: apod_etl_pipeline.dvc_version_control manual__2025-11-15T18:28:01.493926+00:00 [running]> on host 2c94a8f7879a
+[2025-11-15T18:33:16.103+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='apod_etl_pipeline' AIRFLOW_CTX_TASK_ID='dvc_version_control' AIRFLOW_CTX_EXECUTION_DATE='2025-11-15T18:28:01.493926+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-15T18:28:01.493926+00:00'
+[2025-11-15T18:33:16.107+0000] {apod_etl_pipeline.py:184} INFO - Created symlink: /opt/airflow/.dvc/tmp -> /tmp/dvc_tmp
+[2025-11-15T18:33:16.107+0000] {apod_etl_pipeline.py:188} INFO - Using DVC cache: /tmp/dvc_cache, tmp: /tmp/dvc_tmp
+[2025-11-15T18:33:16.108+0000] {apod_etl_pipeline.py:191} INFO - Adding /opt/airflow/data/apod_data.csv to DVC...
+[2025-11-15T18:33:16.749+0000] {apod_etl_pipeline.py:222} ERROR - DVC add error: ERROR: configuration error - config file error: extra keys not allowed @ data['core']['cache_dir']
+
+[2025-11-15T18:33:16.750+0000] {taskinstance.py:2699} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/apod_etl_pipeline.py", line 225, in dvc_add_task
+    raise RuntimeError(f"Failed to add file to DVC: {result.stderr}")
+RuntimeError: Failed to add file to DVC: ERROR: configuration error - config file error: extra keys not allowed @ data['core']['cache_dir']
+
+[2025-11-15T18:33:16.767+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=apod_etl_pipeline, task_id=dvc_version_control, execution_date=20251115T182801, start_date=20251115T183315, end_date=20251115T183316
+[2025-11-15T18:33:16.788+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 156 for task dvc_version_control (Failed to add file to DVC: ERROR: configuration error - config file error: extra keys not allowed @ data['core']['cache_dir']
+; 339)
+[2025-11-15T18:33:16.825+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-11-15T18:33:16.999+0000] {taskinstance.py:3281} INFO - 0 downstream tasks scheduled from follow-on schedule check

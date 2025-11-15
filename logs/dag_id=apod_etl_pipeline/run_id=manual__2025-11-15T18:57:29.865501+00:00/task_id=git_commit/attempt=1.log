@@ -1,0 +1,15 @@
+[2025-11-15T18:57:46.351+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: apod_etl_pipeline.git_commit manual__2025-11-15T18:57:29.865501+00:00 [queued]>
+[2025-11-15T18:57:46.361+0000] {taskinstance.py:1957} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: apod_etl_pipeline.git_commit manual__2025-11-15T18:57:29.865501+00:00 [queued]>
+[2025-11-15T18:57:46.361+0000] {taskinstance.py:2171} INFO - Starting attempt 1 of 2
+[2025-11-15T18:57:46.375+0000] {taskinstance.py:2192} INFO - Executing <Task(PythonOperator): git_commit> on 2025-11-15 18:57:29.865501+00:00
+[2025-11-15T18:57:46.382+0000] {standard_task_runner.py:60} INFO - Started process 405 to run task
+[2025-11-15T18:57:46.385+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'apod_etl_pipeline', 'git_commit', 'manual__2025-11-15T18:57:29.865501+00:00', '--job-id', '205', '--raw', '--subdir', 'DAGS_FOLDER/apod_etl_pipeline.py', '--cfg-path', '/tmp/tmpnurkebzd']
+[2025-11-15T18:57:46.388+0000] {standard_task_runner.py:88} INFO - Job 205: Subtask git_commit
+[2025-11-15T18:57:46.450+0000] {task_command.py:423} INFO - Running <TaskInstance: apod_etl_pipeline.git_commit manual__2025-11-15T18:57:29.865501+00:00 [running]> on host 2c94a8f7879a
+[2025-11-15T18:57:46.701+0000] {taskinstance.py:2481} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='apod_etl_pipeline' AIRFLOW_CTX_TASK_ID='git_commit' AIRFLOW_CTX_EXECUTION_DATE='2025-11-15T18:57:29.865501+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-15T18:57:29.865501+00:00'
+[2025-11-15T18:57:46.726+0000] {apod_etl_pipeline.py:357} INFO - Adding /opt/airflow/data/apod_data.csv.dvc to Git...
+[2025-11-15T18:57:46.808+0000] {apod_etl_pipeline.py:391} INFO - Successfully committed DVC metadata to Git
+[2025-11-15T18:57:46.809+0000] {python.py:201} INFO - Done. Returned value was: Git commit completed
+[2025-11-15T18:57:46.837+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=apod_etl_pipeline, task_id=git_commit, execution_date=20251115T185729, start_date=20251115T185746, end_date=20251115T185746
+[2025-11-15T18:57:46.880+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-11-15T18:57:46.899+0000] {taskinstance.py:3281} INFO - 0 downstream tasks scheduled from follow-on schedule check
